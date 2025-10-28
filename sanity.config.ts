@@ -15,4 +15,14 @@ export default defineConfig({
   schema: {
     types: schemaTypes,
   },
+
+  cors: {
+    allowCredentials: true,
+    origin: [
+      'http://localhost:3000',
+      'https://jaqbs.pl',
+      'https://www.jaqbs.pl',
+      'https://*.vercel.app',
+    ],
+  },
 })

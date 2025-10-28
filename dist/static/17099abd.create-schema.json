@@ -1,0 +1,617 @@
+[
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 10
+              },
+              {
+                "flag": "max",
+                "constraint": 100
+              }
+            ],
+            "level": "warning",
+            "message": "Tytuł powinien mieć 10-100 znaków dla lepszego SEO"
+          }
+        ],
+        "description": "SEO: Idealnie 50-60 znaków",
+        "name": "title",
+        "type": "string",
+        "title": "Tytuł"
+      },
+      {
+        "options": {
+          "source": "title",
+          "maxLength": 96
+        },
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "description": "Przyjazna wersja tytułu dla adresu URL",
+        "name": "slug",
+        "type": "slug",
+        "title": "Slug (URL)"
+      },
+      {
+        "rows": 3,
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 50
+              },
+              {
+                "flag": "max",
+                "constraint": 160
+              }
+            ],
+            "level": "warning",
+            "message": "Opis powinien mieć 150-160 znaków dla optymalnego SEO"
+          }
+        ],
+        "description": "Krótki opis do podglądów i meta opisu (150-160 znaków)",
+        "name": "excerpt",
+        "type": "text",
+        "title": "Krótki opis"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "of": [
+          {
+            "marks": {
+              "annotations": [
+                {
+                  "fields": [
+                    {
+                      "validation": [
+                        {
+                          "rules": [
+                            {
+                              "flag": "uri",
+                              "constraint": {
+                                "options": {
+                                  "scheme": [
+                                    "/^http$/",
+                                    "/^https$/",
+                                    "/^mailto$/",
+                                    "/^tel$/"
+                                  ],
+                                  "allowRelative": false,
+                                  "relativeOnly": false,
+                                  "allowCredentials": false
+                                }
+                              }
+                            }
+                          ],
+                          "level": "error"
+                        }
+                      ],
+                      "name": "href",
+                      "type": "url",
+                      "title": "URL"
+                    },
+                    {
+                      "initialValue": true,
+                      "name": "blank",
+                      "type": "boolean",
+                      "title": "Otwórz w nowej karcie"
+                    }
+                  ],
+                  "name": "link",
+                  "type": "object",
+                  "title": "Link zewnętrzny"
+                }
+              ],
+              "decorators": [
+                {
+                  "value": "strong",
+                  "title": "Pogrubienie"
+                },
+                {
+                  "value": "em",
+                  "title": "Kursywa"
+                }
+              ]
+            },
+            "lists": [
+              {
+                "value": "bullet",
+                "title": "Bulleted list"
+              },
+              {
+                "value": "number",
+                "title": "Numbered list"
+              }
+            ],
+            "styles": [
+              {
+                "value": "normal",
+                "title": "Normalny"
+              },
+              {
+                "value": "h2",
+                "title": "H2"
+              },
+              {
+                "value": "h3",
+                "title": "H3"
+              },
+              {
+                "value": "h4",
+                "title": "H4"
+              },
+              {
+                "value": "blockquote",
+                "title": "Cytat"
+              }
+            ],
+            "of": [],
+            "type": "block"
+          },
+          {
+            "options": {
+              "hotspot": true
+            },
+            "fields": [
+              {
+                "validation": [
+                  {
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ],
+                    "level": "error"
+                  }
+                ],
+                "description": "Ważne dla SEO i dostępności",
+                "name": "alt",
+                "type": "string",
+                "title": "Tekst alternatywny"
+              },
+              {
+                "name": "caption",
+                "type": "string",
+                "title": "Podpis"
+              }
+            ],
+            "type": "image"
+          }
+        ],
+        "name": "body",
+        "type": "array",
+        "title": "Treść"
+      },
+      {
+        "options": {
+          "hotspot": true
+        },
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "description": "Wyróżnione zdjęcie do wpisu",
+        "fields": [
+          {
+            "validation": [
+              {
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  }
+                ],
+                "level": "error"
+              }
+            ],
+            "description": "Ważne dla SEO i dostępności",
+            "name": "alt",
+            "type": "string",
+            "title": "Tekst alternatywny"
+          }
+        ],
+        "name": "mainImage",
+        "type": "image",
+        "title": "Zdjęcie główne"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "to": [
+          {
+            "type": "category"
+          }
+        ],
+        "name": "category",
+        "type": "reference",
+        "title": "Kategoria"
+      },
+      {
+        "options": {
+          "layout": "tags"
+        },
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "max",
+                "constraint": 10
+              }
+            ],
+            "level": "warning",
+            "message": "Maksymalnie 10 tagów"
+          }
+        ],
+        "of": [
+          {
+            "type": "string"
+          }
+        ],
+        "name": "tags",
+        "type": "array",
+        "title": "Tagi"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "publishedAt",
+        "type": "datetime",
+        "title": "Data publikacji"
+      },
+      {
+        "description": "Kiedy wpis był ostatnio modyfikowany",
+        "name": "updatedAt",
+        "type": "datetime",
+        "title": "Ostatnia aktualizacja"
+      },
+      {
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "validation": [
+              {
+                "rules": [
+                  {
+                    "flag": "max",
+                    "constraint": 60
+                  }
+                ],
+                "level": "warning",
+                "message": "Tytuł meta powinien mieć maksymalnie 60 znaków"
+              }
+            ],
+            "description": "Nadpisz domyślny tytuł dla wyszukiwarek (50-60 znaków)",
+            "name": "metaTitle",
+            "type": "string",
+            "title": "Tytuł Meta"
+          },
+          {
+            "rows": 3,
+            "validation": [
+              {
+                "rules": [
+                  {
+                    "flag": "max",
+                    "constraint": 160
+                  }
+                ],
+                "level": "warning",
+                "message": "Opis meta powinien mieć maksymalnie 160 znaków"
+              }
+            ],
+            "description": "Opis dla wyszukiwarek (150-160 znaków)",
+            "name": "metaDescription",
+            "type": "text",
+            "title": "Opis Meta"
+          },
+          {
+            "description": "Główne słowo kluczowe dla tego wpisu",
+            "name": "focusKeyword",
+            "type": "string",
+            "title": "Słowo kluczowe"
+          },
+          {
+            "options": {
+              "layout": "tags"
+            },
+            "description": "Dodatkowe słowa kluczowe SEO",
+            "of": [
+              {
+                "type": "string"
+              }
+            ],
+            "name": "keywords",
+            "type": "array",
+            "title": "Dodatkowe słowa kluczowe"
+          },
+          {
+            "options": {
+              "hotspot": true
+            },
+            "description": "Zdjęcie do udostępniania w mediach społecznościowych (1200x630px)",
+            "fields": [
+              {
+                "name": "alt",
+                "type": "string",
+                "title": "Tekst alternatywny"
+              }
+            ],
+            "name": "ogImage",
+            "type": "image",
+            "title": "Zdjęcie Open Graph"
+          },
+          {
+            "initialValue": false,
+            "description": "Zapobiegnij indeksowaniu tego wpisu przez wyszukiwarki",
+            "name": "noIndex",
+            "type": "boolean",
+            "title": "Ukryj przed wyszukiwarkami"
+          },
+          {
+            "validation": [
+              {
+                "rules": [
+                  {
+                    "flag": "uri",
+                    "constraint": {
+                      "options": {
+                        "scheme": [
+                          "/^http$/",
+                          "/^https$/"
+                        ],
+                        "allowRelative": false,
+                        "relativeOnly": false,
+                        "allowCredentials": false
+                      }
+                    }
+                  }
+                ],
+                "level": "error"
+              }
+            ],
+            "description": "Jeśli treść istnieje gdzie indziej, podaj oryginalny URL",
+            "name": "canonicalUrl",
+            "type": "url",
+            "title": "Kanoniczny URL"
+          }
+        ],
+        "name": "seo",
+        "type": "object",
+        "title": "Ustawienia SEO"
+      },
+      {
+        "initialValue": false,
+        "description": "Oznacz jako wyróżniony, aby pokazać na stronie głównej",
+        "name": "featured",
+        "type": "boolean",
+        "title": "Wyróżniony wpis"
+      },
+      {
+        "description": "Szacowany czas czytania w minutach (obliczany automatycznie)",
+        "name": "readTime",
+        "type": "number",
+        "title": "Czas czytania"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "max",
+                "constraint": 3
+              }
+            ],
+            "level": "warning",
+            "message": "Maksymalnie 3 powiązane wpisy"
+          }
+        ],
+        "of": [
+          {
+            "to": [
+              {
+                "type": "post"
+              }
+            ],
+            "type": "reference",
+            "title": "Reference to wpis blogowy"
+          }
+        ],
+        "name": "relatedPosts",
+        "type": "array",
+        "title": "Powiązane wpisy"
+      },
+      {
+        "options": {
+          "list": [
+            {
+              "title": "Szkic",
+              "value": "draft"
+            },
+            {
+              "title": "Opublikowany",
+              "value": "published"
+            },
+            {
+              "title": "Zarchiwizowany",
+              "value": "archived"
+            }
+          ],
+          "layout": "radio"
+        },
+        "initialValue": "draft",
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "draft",
+                  "published",
+                  "archived"
+                ]
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "name": "post",
+    "type": "document",
+    "title": "Wpis blogowy"
+  },
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "title",
+        "type": "string",
+        "title": "Nazwa"
+      },
+      {
+        "options": {
+          "source": "title",
+          "maxLength": 96
+        },
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "slug",
+        "type": "slug"
+      },
+      {
+        "rows": 3,
+        "name": "description",
+        "type": "text",
+        "title": "Opis"
+      },
+      {
+        "options": {
+          "list": [
+            {
+              "title": "Niebieski",
+              "value": "blue"
+            },
+            {
+              "title": "Czerwony",
+              "value": "red"
+            },
+            {
+              "title": "Zielony",
+              "value": "green"
+            },
+            {
+              "title": "Pomarańczowy",
+              "value": "orange"
+            },
+            {
+              "title": "Indygo",
+              "value": "indigo"
+            },
+            {
+              "title": "Szary",
+              "value": "gray"
+            }
+          ]
+        },
+        "initialValue": "blue",
+        "name": "color",
+        "type": "string",
+        "title": "Kolor"
+      }
+    ],
+    "name": "category",
+    "type": "document",
+    "title": "Kategoria"
+  }
+]
