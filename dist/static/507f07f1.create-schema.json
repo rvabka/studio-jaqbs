@@ -613,5 +613,321 @@
     "name": "category",
     "type": "document",
     "title": "Kategoria"
+  },
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 3
+              },
+              {
+                "flag": "max",
+                "constraint": 100
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "description": "Nazwa stanowiska",
+        "name": "title",
+        "type": "string",
+        "title": "Stanowisko"
+      },
+      {
+        "options": {
+          "source": "title",
+          "maxLength": 96
+        },
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "description": "Przyjazna wersja nazwy stanowiska dla adresu URL",
+        "name": "slug",
+        "type": "slug",
+        "title": "Slug (URL)"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "description": "Miejsce pracy",
+        "name": "location",
+        "type": "string",
+        "title": "Lokalizacja"
+      },
+      {
+        "options": {
+          "list": [
+            {
+              "title": "Pełny etat",
+              "value": "full-time"
+            },
+            {
+              "title": "Część etatu",
+              "value": "part-time"
+            },
+            {
+              "title": "Umowa zlecenie",
+              "value": "contract"
+            },
+            {
+              "title": "Staż",
+              "value": "internship"
+            }
+          ]
+        },
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "full-time",
+                  "part-time",
+                  "contract",
+                  "internship"
+                ]
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "type",
+        "type": "string",
+        "title": "Typ zatrudnienia"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "description": "np. 6 000 - 8 000 zł",
+        "name": "salary",
+        "type": "string",
+        "title": "Widełki płacowe"
+      },
+      {
+        "rows": 3,
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 50
+              },
+              {
+                "flag": "max",
+                "constraint": 300
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "description": "Zwięzły opis stanowiska",
+        "name": "description",
+        "type": "text",
+        "title": "Krótki opis"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 3
+              },
+              {
+                "flag": "max",
+                "constraint": 10
+              }
+            ],
+            "level": "warning",
+            "message": "Dodaj 3-10 wymagań"
+          }
+        ],
+        "description": "Lista wymagań (max 10)",
+        "of": [
+          {
+            "type": "string"
+          }
+        ],
+        "name": "requirements",
+        "type": "array",
+        "title": "Wymagania"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "max",
+                "constraint": 10
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "description": "Lista obowiązków (opcjonalnie)",
+        "of": [
+          {
+            "type": "string"
+          }
+        ],
+        "name": "responsibilities",
+        "type": "array",
+        "title": "Zakres obowiązków"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "max",
+                "constraint": 10
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "description": "Lista benefitów (opcjonalnie)",
+        "of": [
+          {
+            "type": "string"
+          }
+        ],
+        "name": "benefits",
+        "type": "array",
+        "title": "Benefity"
+      },
+      {
+        "options": {
+          "list": [
+            {
+              "title": "Kierowca",
+              "value": "driver"
+            },
+            {
+              "title": "Logistyka",
+              "value": "logistics"
+            },
+            {
+              "title": "Administracja",
+              "value": "admin"
+            },
+            {
+              "title": "Magazyn",
+              "value": "warehouse"
+            },
+            {
+              "title": "IT",
+              "value": "it"
+            },
+            {
+              "title": "Inne",
+              "value": "other"
+            }
+          ]
+        },
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "driver",
+                  "logistics",
+                  "admin",
+                  "warehouse",
+                  "it",
+                  "other"
+                ]
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "category",
+        "type": "string",
+        "title": "Kategoria"
+      },
+      {
+        "initialValue": false,
+        "description": "Oznacz jako wyróżnione",
+        "name": "featured",
+        "type": "boolean",
+        "title": "Wyróżnione ogłoszenie"
+      },
+      {
+        "initialValue": true,
+        "description": "Czy ogłoszenie jest aktywne",
+        "name": "active",
+        "type": "boolean",
+        "title": "Aktywne"
+      },
+      {
+        "name": "publishedAt",
+        "type": "datetime",
+        "title": "Data publikacji"
+      },
+      {
+        "description": "Kiedy ogłoszenie automatycznie wygaśnie (opcjonalnie)",
+        "name": "expiresAt",
+        "type": "datetime",
+        "title": "Data wygaśnięcia"
+      }
+    ],
+    "name": "job",
+    "type": "document",
+    "title": "Ogłoszenie o pracę"
   }
 ]

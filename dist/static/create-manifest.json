@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "createdAt": "2025-10-08T20:30:17.220Z",
+  "createdAt": "2025-10-29T23:14:31.912Z",
   "workspaces": [
     {
       "name": "default",
@@ -8,12 +8,12 @@
       "basePath": "/",
       "projectId": "a0qs8pjv",
       "dataset": "production",
-      "icon": "<style data-styled=\"true\" data-styled-version=\"6.1.19\">.iBlUfd{font-family:Inter,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",\"Liberation Sans\",Helvetica,Arial,system-ui,sans-serif;font-weight:500;font-size:13px;transform:translateY(1px);}/*!sc*/\ndata-styled.g399[id=\"sc-bccCnR\"]{content:\"iBlUfd,\"}/*!sc*/\n</style><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" rx=\"2\" fill=\"#18e2e2\"></rect><text x=\"50%\" y=\"50%\" text-anchor=\"middle\" alignment-baseline=\"middle\" fill=\"hsla(180, 81%, 9%, 1)\" class=\"sc-bccCnR iBlUfd\">J</text></svg>",
+      "icon": "<style data-styled=\"true\" data-styled-version=\"6.1.19\">.legFOJ{font-family:Inter,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",\"Liberation Sans\",Helvetica,Arial,system-ui,sans-serif;font-weight:500;font-size:13px;transform:translateY(1px);}/*!sc*/\ndata-styled.g404[id=\"sc-erobCP\"]{content:\"legFOJ,\"}/*!sc*/\n</style><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" rx=\"2\" fill=\"#18e2e2\"></rect><text x=\"50%\" y=\"50%\" text-anchor=\"middle\" alignment-baseline=\"middle\" fill=\"hsla(180, 81%, 9%, 1)\" class=\"sc-erobCP legFOJ\">J</text></svg>",
       "mediaLibrary": {
         "enabled": false
       },
-      "schema": "17099abd.create-schema.json",
-      "tools": "918180e5.create-tools.json"
+      "schema": "507f07f1.create-schema.json",
+      "tools": "9504b3c1.create-tools.json"
     }
   ]
 }
